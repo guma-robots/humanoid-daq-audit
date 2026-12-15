@@ -1,0 +1,129 @@
+# Humanoid DAQ Audit
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-0D9488?style=flat-square)](#installation)
+[![Tests](https://img.shields.io/badge/Tests-10_Passing_(pytest)-10B981?style=flat-square)](tests/test_auditor.py)
+[![Platforms](https://img.shields.io/badge/Platforms-Unitree_G1_%7C_H1--2_%7C_Go2_%7C_LeRobot-0F172A?style=flat-square)](#built-in-robot-profiles)
+[![Online Workbench](https://img.shields.io/badge/DAQ_Center-Live_Browser_Workbench-F59E0B?style=flat-square)](https://www.lllrobots.com/daq-demo/)
+
+> **English** | [简体中文](README_zh.md)
+
+**Zero-dependency episode QA auditor for Unitree G1 / H1-2 / Go2, LeRobot, and Isaac Lab robot demonstration datasets.**
+
+Before burning GPU hours on ACT, Diffusion Policy, or VLA fine-tuning, `humanoid-daq-audit` scans recorded episodes offline to catch the four silent dataset killers:
+
+1. **Frame Drops & Non-Monotonic Clocks** (`dt > 1.8x` target period, duplicate/backwards timestamps, effective FPS drift)
+2. **Joint Limit Breaches, Velocity Spikes & Frozen Encoders** (29-DoF Unitree G1 / H1-2 / Go2 kinematic limits, `|dq/dt|` spikes, NaN/Inf, mid-episode channel freeze)
+3. **Multi-Camera & Sensor Timestamp Drift** (cross-stream skew `|t_cam - t_qpos|` across head/wrist RGB-D cameras vs proprioception)
+4. **Tactile & Contact Force Anomalies** (wrench/tactile overload `|F|` and sharp impulse spikes `|dF/dt|`)
+
+![Humanoid DAQ Audit Pipeline](docs/pipeline_overview.svg)
+
+---
+
+## Try It Online or Explore Companion Ecosystem
+
+- **Zero-Login Online Workbench**: Inspect live multi-stream robotics telemetry and data quality workflows in your browser via **[DAQ Center](https://www.lllrobots.com/daq-demo/)** (alongside **[Robots Studio](https://www.lllrobots.com/studio-demo/)** and **[Motion Studio](https://www.lllrobots.com/motion-demo/)**).
+- **Hugging Face Benchmark Dataset**: Pair episode QA with our Sim2Real network & kinematic preflight dataset on Hugging Face: **[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench)**.
+- **Hardware & Fleet Ecosystem**: Backed by [GUMA Robots](https://www.lllrobots.com/), [GoomRobot](https://goomrobot.com/), and [Robsbao](https://robsbao.com/).
+
+---
+
+## Installation
+
+Core installation requires **Python 3.10+ only (zero third-party dependencies)**:
+
+```bash
+git clone https://github.com/guma-robots/humanoid-daq-audit.git
+cd humanoid-daq-audit
+pip install -e .
+```
+
+Optional format extras for binary HDF5 and LeRobot Parquet datasets:
+
+```bash
+pip install -e ".[all]"     # installs h5py + pyarrow
+# or individually:
+pip install -e ".[hdf5]"    # .hdf5 / .h5 episodes
+pip install -e ".[parquet]" # LeRobot v2 .parquet episodes
+```
+
+---
+
+## Quickstart
+
+### 1. Generate sample healthy & corrupted Unitree G1 episodes
+
+```bash
+humanoid-daq-audit generate-demo --out-dir ./daq_demo_data
+```
+
+### 2. Audit an episode or dataset directory and export HTML5 + JSON reports
+
+```bash
+humanoid-daq-audit audit ./examples \
+  --profile unitree_g1_29dof \
+  --json ./qa_report.json \
+  --html ./qa_report.html
+```
+
+Example terminal output on the bundled `examples/` pair:
+
+```text
+DAQ Audit [unitree_g1_29dof] episodes=2 PASS=1 WARN=0 FAIL=1 avg_score=50.0/100
+  - g1_bimanual_pick_corrupted_002: FAIL (0/100) | frames=150 fps=50.0/50.0Hz | drops=1 spikes=2 limits=1 sync=235 force=3
+  - g1_bimanual_pick_healthy_001: PASS (100/100) | frames=150 fps=50.0/50.0Hz | drops=0 spikes=0 limits=0 sync=0 force=0
+```
+
+### 3. Gate CI / Data Pipelines with `--strict`
+
+```bash
+humanoid-daq-audit audit /path/to/lerobot_episodes --strict --html ./qa_report.html
+# Returns exit code 2 if any episode fails QA
+```
+
+---
+
+## Supported Input Formats
+
+| Format | Schema / Expected Keys | Dependencies |
+| :--- | :--- | :--- |
+| **JSON** (`.json`) | `timestamps`, `qpos` (or `observation.state`), optional `streams`, `forces`, `fps` | Zero (stdlib) |
+| **JSONL** (`.jsonl`) | Per-frame JSON lines with `timestamp`, `qpos` / `q_*`, optional `ts_*`, `force_*` | Zero (stdlib) |
+| **CSV** (`.csv`) | Header columns `timestamp`, `q_*` / `qpos_*`, optional `ts_*` / `cam_*`, `force_*` | Zero (stdlib) |
+| **Parquet** (`.parquet`) | LeRobot columns `timestamp`, `observation.state`, optional `observation.effort`, `timestamp_*` | Optional `pyarrow` |
+| **HDF5** (`.hdf5` / `.h5`) | `timestamps`, `observations/qpos` (or `qpos`), optional `camera_timestamps/*`, `observations/forces` | Optional `h5py` |
+
+---
+
+## Built-in Robot Profiles
+
+List all profiles anytime with `humanoid-daq-audit profiles`:
+
+| Profile | DoF | Default FPS | Force Ceiling | Target Hardware |
+| :--- | :---: | :---: | :---: | :--- |
+| `unitree_g1_29dof` | 29 | 50 Hz | 250 N | Unitree G1 EDU (legs, 3-DoF waist, dual 7-DoF arms) |
+| `unitree_h1_2_27dof` | 27 | 50 Hz | 400 N | Unitree H1-2 full-size humanoid |
+| `unitree_go2_12dof` | 12 | 50 Hz | 180 N | Unitree Go2 quadruped |
+| `generic` | 1–64 | 30 Hz | 300 N | Custom arms, bimanual rigs, or mobile manipulators |
+
+---
+
+## HTML5 QA Report Contents
+
+The generated `--html` artifact is **100% self-contained** (inline SVG charts, zero CDN scripts) and includes:
+
+- Dataset-level pass/warn/fail KPI strip and average QA score (`0–100`)
+- Per-episode **Frame Interval & Drop Timeline** SVG with `1.8x` gap threshold line
+- Per-episode **Peak Joint Angular Velocity vs Limit** SVG bar chart
+- Detailed anomaly table with exact frame index, channel name, observed value, and threshold
+
+---
+
+## Safety & Disclaimer
+
+`humanoid-daq-audit` is a strictly offline read-only diagnostic tool. Before deploying policies trained on audited datasets to physical Unitree hardware, validate control loops in `unitree_mujoco` or NVIDIA Isaac Lab, suspend humanoids from a load-rated overhead gantry, and keep a wired hardware E-stop within physical reach.
+
+## License
+
+Released under the [MIT License](LICENSE). Maintained by [GUMA Robots Engineering](https://github.com/guma-robots).

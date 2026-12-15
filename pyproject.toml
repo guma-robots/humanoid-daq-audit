@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humanoid-daq-audit"
+version = "1.0.0"
+description = "Zero-dependency episode QA auditor for Unitree G1 / LeRobot / Isaac Lab datasets: frame drops, joint velocity spikes, multi-camera sync drift, and tactile force anomalies."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"},
+]
+keywords = [
+  "unitree-g1",
+  "lerobot",
+  "isaac-lab",
+  "embodied-ai",
+  "data-quality",
+  "humanoid-robotics",
+  "hdf5",
+  "parquet",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+hdf5 = ["h5py>=3.10"]
+parquet = ["pyarrow>=14.0"]
+all = ["h5py>=3.10", "pyarrow>=14.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+humanoid-daq-audit = "humanoid_daq_audit.cli:main"
+
+[project.urls]
+Homepage = "https://www.lllrobots.com/daq-demo/"
+Repository = "https://github.com/guma-robots/humanoid-daq-audit"
+Documentation = "https://github.com/guma-robots/humanoid-daq-audit#readme"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

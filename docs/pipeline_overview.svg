@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="280" rx="14" fill="url(#bg)"/>
+  <text x="28" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">humanoid-daq-audit · Deterministic Episode QA Pipeline</text>
+  <text x="28" y="54" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Offline pre-training gate for Unitree G1 / H1-2 / Go2, LeRobot &amp; Isaac Lab trajectories (Zero external deps)</text>
+
+  <rect x="28" y="80" width="185" height="145" rx="10" fill="#0b1120" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="106" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1. Episode Ingestion</text>
+  <text x="44" y="130" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• JSON / JSONL / CSV</text>
+  <text x="44" y="150" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• LeRobot Parquet (opt)</text>
+  <text x="44" y="170" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• HDF5 / h5py (opt)</text>
+  <text x="44" y="192" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10">qpos, streams, wrench</text>
+
+  <line x1="215" y1="152" x2="248" y2="152" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="252" y="80" width="430" height="145" rx="10" fill="#0b1120" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="268" y="106" fill="#60a5fa" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2. Four-Gate Telemetry Audit Engine</text>
+  <rect x="268" y="120" width="192" height="42" rx="6" fill="#172554"/>
+  <text x="278" y="138" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Frame Drop &amp; Clock</text>
+  <text x="278" y="153" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="10">dt &gt; 1.8x, monotonic, FPS</text>
+
+  <rect x="472" y="120" width="194" height="42" rx="6" fill="#172554"/>
+  <text x="482" y="138" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Joint Limits &amp; Spikes</text>
+  <text x="482" y="153" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="10">G1 29-DoF q, dq/dt, freeze</text>
+
+  <rect x="268" y="170" width="192" height="42" rx="6" fill="#172554"/>
+  <text x="278" y="188" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Multi-Cam Sync Drift</text>
+  <text x="278" y="203" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="10">|t_cam - t_qpos| &gt; 25 ms</text>
+
+  <rect x="472" y="170" width="194" height="42" rx="6" fill="#172554"/>
+  <text x="482" y="188" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Tactile / Force Check</text>
+  <text x="482" y="203" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="10">|F|max &amp; dF/dt impulse</text>
+
+  <line x1="684" y1="152" x2="718" y2="152" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="722" y="80" width="210" height="145" rx="10" fill="#0b1120" stroke="#10b981" stroke-width="1.5"/>
+  <text x="738" y="106" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">3. QA Artifacts &amp; Gate</text>
+  <text x="738" y="130" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Score (0–100) + PASS/FAIL</text>
+  <text x="738" y="150" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Structured JSON manifest</text>
+  <text x="738" y="170" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• HTML5 SVG QA Report</text>
+  <text x="738" y="192" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="10">--strict CI exit code 2</text>
+
+  <text x="28" y="258" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11">MIT License · GUMA Robots Engineering · Compatible with DAQ Center (lllrobots.com/daq-demo/)</text>
+</svg>
