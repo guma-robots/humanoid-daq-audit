@@ -10,6 +10,20 @@
 
 **Zero-dependency episode QA auditor for Unitree G1 / H1-2 / Go2, LeRobot, and Isaac Lab robot demonstration datasets.**
 
+> **⚡ 1-Line 30-Second Quickstart**: `pip install git+https://github.com/guma-robots/humanoid-daq-audit.git && humanoid-daq-audit generate-demo --out-dir ./daq_demo && humanoid-daq-audit audit ./daq_demo`  
+> **⭐ Star this repo** if it caught broken episodes before VLA training · **💬 [DAQ & LeRobot Q&A](https://github.com/guma-robots/humanoid-daq-audit/discussions)** · **📦 [Hardware Quote (`EXW/FOB/DDP`)](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit)** · **🔍 [48-Pt Used Inspection](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit)**
+
+![Humanoid DAQ Audit Terminal Output](docs/terminal_preview.svg)
+
+```mermaid
+flowchart LR
+    A[JSON / CSV / Parquet / HDF5 Episodes] --> B[humanoid-daq-audit]
+    B --> C[Clock & Drop Check]
+    B --> D[29-DoF Limits & Spikes]
+    B --> E[RGB-D Sync & Force]
+    C & D & E --> F[JSON + Zero-CDN HTML5 SVG Report]
+```
+
 Before burning GPU hours on ACT, Diffusion Policy, or VLA fine-tuning, `humanoid-daq-audit` scans recorded episodes offline to catch the four silent dataset killers:
 
 1. **Frame Drops & Non-Monotonic Clocks** (`dt > 1.8x` target period, duplicate/backwards timestamps, effective FPS drift)
@@ -21,12 +35,12 @@ Before burning GPU hours on ACT, Diffusion Policy, or VLA fine-tuning, `humanoid
 
 ---
 
-## Try It Online or Explore Companion Ecosystem
+## Try It Online & Companion Tools
 
-- **Zero-Login Online Workbench**: Inspect live multi-stream robotics telemetry and data quality workflows in your browser via **[DAQ Center](https://www.lllrobots.com/daq-demo/)** (alongside **[Robots Studio](https://www.lllrobots.com/studio-demo/)** and **[Motion Studio](https://www.lllrobots.com/motion-demo/)**).
-- **2026 Buyer & Engineering Answer Hub & Open Tools**: Full 8-track structured Q&As covering Unitree pricing, DAQ pipelines, ROS 2/SDK2, and 48-pt inspection at **[`www.lllrobots.com/en/guides/`](https://www.lllrobots.com/en/guides/)** ([中文指南](https://www.lllrobots.com/guides/)) · **[`unitree-used-inspection-cli`](https://github.com/guma-robots/unitree-used-inspection-cli)** (`v1.0.0` 48-Pt Used Inspection) · **[`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics)** (`v1.1.0`).
-- **Hugging Face Benchmark Datasets**: Pair episode QA with our open Unitree benchmark datasets on Hugging Face: **[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench)** · **[`zbr/unitree-2026-tco-roi-benchmark`](https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark)** · **[`zbr/humanoid-stage-choreography-bench`](https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench)** · **[`zbr/used-embodied-robot-valuation-48pt-bench`](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench)**.
-- **Hardware & Fleet Ecosystem**: Backed by [GUMA Robots](https://www.lllrobots.com/), [GoomRobot](https://goomrobot.com/), [Robsbao](https://robsbao.com/), and [JiFuBao (`robotandpet.com` 48-Pt Inspection)](https://robotandpet.com/en/guides/48-point-video-inspection.html).
+- **Zero-Login Online Workbenches**: [DAQ Center](https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit) · [Robots Studio](https://www.lllrobots.com/studio-demo/) · [Motion Studio](https://www.lllrobots.com/motion-demo/) · [HF Space TCO & 48-Pt Calculator](https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator)
+- **2026 Guides & Open Tools**: [`lllrobots.com/en/guides/`](https://www.lllrobots.com/en/guides/?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit) ([中文指南](https://www.lllrobots.com/guides/)) · [`unitree-cyclonedds-doctor`](https://github.com/guma-robots/unitree-cyclonedds-doctor) (`v1.0.0` ROS 2/DDS doctor) · [`unitree-used-inspection-cli`](https://github.com/guma-robots/unitree-used-inspection-cli) (`v1.0.0` 48-Pt Used Inspection) · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics) (`v1.1.0`)
+- **Hugging Face Benchmark Datasets**: [`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench) · [`zbr/unitree-2026-tco-roi-benchmark`](https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark) · [`zbr/humanoid-stage-choreography-bench`](https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench) · [`zbr/used-embodied-robot-valuation-48pt-bench`](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench)
+- **Hardware & Pre-Owned Checks**: [GUMA Robots Quote (`EXW/FOB/DDP`)](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit) · [GoomRobot](https://goomrobot.com/?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit) · [JiFuBao (`48-Pt Inspection`)](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit)
 
 ---
 

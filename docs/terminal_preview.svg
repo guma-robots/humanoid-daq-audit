@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="156" viewBox="0 0 980 156">
+  <rect width="980" height="156" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <rect width="980" height="36" rx="12" fill="#1E293B"/>
+  <rect y="24" width="980" height="12" fill="#1E293B"/>
+  <circle cx="22" cy="18" r="6" fill="#EF4444"/>
+  <circle cx="42" cy="18" r="6" fill="#F59E0B"/>
+  <circle cx="62" cy="18" r="6" fill="#10B981"/>
+  <text x="490" y="22" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#94A3B8">humanoid-daq-audit v1.0.0 — Episode QA Output</text>
+  <text x="20" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#38BDF8">$ humanoid-daq-audit audit ./examples --profile unitree_g1_29dof</text>
+  <text x="20" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#34D399">DAQ Audit [unitree_g1_29dof] episodes=2 PASS=1 WARN=0 FAIL=1 avg_score=50.0/100</text>
+  <text x="20" y="106" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#F87171">  - g1_bimanual_pick_corrupted_002: FAIL (0/100) | frames=150 fps=50.0/50.0Hz | drops=1 spikes=2 limits=1 sync=235 for...</text>
+  <text x="20" y="126" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#34D399">  - g1_bimanual_pick_healthy_001: PASS (100/100) | frames=150 fps=50.0/50.0Hz | drops=0 spikes=0 limits=0 sync=0 force...</text>
+</svg>

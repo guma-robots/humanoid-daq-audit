@@ -1,0 +1,23 @@
+name: "Hardware Quote, SDK2 Tier & 48-Pt Inspection Inquiry"
+description: "Ask about Unitree G1/R1/Go2/B2/H2 hardware procurement, EDU vs AIR/PRO SDK2 access, or 48-point used inspection."
+title: "[Hardware Inquiry] "
+labels: ["hardware-inquiry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Direct contact: [lllrobots.com/en/contact.html](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=issue_template&utm_campaign=humanoid-daq-audit) · [48-Point Used Inspection Guide](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=issue_template&utm_campaign=humanoid-daq-audit).
+  - type: input
+    id: region_qty
+    attributes:
+      label: Robot Model, Quantity & Country / Incoterms
+      placeholder: "e.g., 5x Unitree G1 EDU, DDP Seoul / EXW Shenzhen"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Requirements & Questions
+      placeholder: "SDK2 / DAQ / 48-pt verification requirements..."
+    validations:
+      required: true

@@ -10,6 +10,20 @@
 
 **面向 Unitree G1 / H1-2 / Go2、LeRobot 与 Isaac Lab 具身数采回合的零依赖质检 CLI 工具。**
 
+> **⚡ 1 行命令 30 秒跑通**：`pip install git+https://github.com/guma-robots/humanoid-daq-audit.git && humanoid-daq-audit generate-demo --out-dir ./daq_demo && humanoid-daq-audit audit ./daq_demo`  
+> **⭐ 点击右上角 Star 收藏**追踪 2026 数采质检更新 · **💬 [数采与 LeRobot 问答](https://github.com/guma-robots/humanoid-daq-audit/discussions)** · **📦 [整机与报价咨询](https://www.lllrobots.com/contact.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit)** · **🔍 [48 项二手验机指南](https://robotandpet.com/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit)**
+
+![Humanoid DAQ Audit Terminal Output](docs/terminal_preview.svg)
+
+```mermaid
+flowchart LR
+    A[JSON / CSV / Parquet / HDF5 回合] --> B[humanoid-daq-audit]
+    B --> C[掉帧与时钟单调性]
+    B --> D[29-DoF 限位与尖峰]
+    B --> E[RGB-D 同步与触觉力]
+    C & D & E --> F[JSON + 零 CDN HTML5 SVG 报告]
+```
+
 在把数据送入 ACT、Diffusion Policy 或 VLA 训练前，`humanoid-daq-audit` 可离线自动拦截具身数采中最隐蔽的四大质量问题：
 
 1. **掉帧与时钟异常（Frame Drop & Clock）**：`dt > 1.8x` 目标周期、时间戳回退/重复、实际采集帧率漂移
@@ -21,12 +35,12 @@
 
 ---
 
-## 在线体验与配套生态
+## 在线工作台与配套工具
 
-- **免登录在线工作台**：可在浏览器直接体验 **[DAQ Center](https://www.lllrobots.com/daq-demo/)** 数据质检工作台，以及 **[Robots Studio](https://www.lllrobots.com/studio-demo/)** 与 **[Motion Studio](https://www.lllrobots.com/motion-demo/)**。
-- **2026 宇树选型与工程问答中心**：覆盖报价、数采、ROS 2/SDK2 与 48 项验机的中英全量指南：**[`www.lllrobots.com/guides/`](https://www.lllrobots.com/guides/)**（[English Hub](https://www.lllrobots.com/en/guides/)）。
-- **Hugging Face 配套基准数据集**：可与 **[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench)** · **[`zbr/unitree-2026-tco-roi-benchmark`](https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark)** · **[`zbr/humanoid-stage-choreography-bench`](https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench)** 联合使用，打通仿真预检与真机数采闭环。
-- **技术生态支持**：[鼓马机器人 GUMA Robots](https://www.lllrobots.com/) · [GoomRobot](https://goomrobot.com/) · [Robsbao](https://robsbao.com/)
+- **免登录在线工作台**：[DAQ Center](https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit) · [Robots Studio](https://www.lllrobots.com/studio-demo/) · [Motion Studio](https://www.lllrobots.com/motion-demo/) · [HF Space 在线 TCO 与 48 项验机计算器](https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator)
+- **2026 选型指南与开源工具**：[`lllrobots.com/guides/`](https://www.lllrobots.com/guides/?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit)（[English Hub](https://www.lllrobots.com/en/guides/)） · [`unitree-cyclonedds-doctor`](https://github.com/guma-robots/unitree-cyclonedds-doctor)（10 秒 DDS 排障） · [`unitree-used-inspection-cli`](https://github.com/guma-robots/unitree-used-inspection-cli)（48 项验机） · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics)
+- **Hugging Face 基准数据集**：[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench) · [`zbr/unitree-2026-tco-roi-benchmark`](https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark) · [`zbr/humanoid-stage-choreography-bench`](https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench) · [`zbr/used-embodied-robot-valuation-48pt-bench`](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench)
+- **整机采购与二手验机**：[鼓马机器人商务报价 (`EXW/FOB/DDP`)](https://www.lllrobots.com/contact.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit) · [GoomRobot](https://goomrobot.com/?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit) · [机复宝 JiFuBao (`48 项验机`)](https://robotandpet.com/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit)
 
 ---
 
@@ -93,12 +107,3 @@ humanoid-daq-audit audit /path/to/lerobot_episodes --strict --html ./qa_report.h
 ## 开源协议
 
 基于 [MIT License](LICENSE) 开源，由 [GUMA Robots Engineering](https://github.com/guma-robots) 维护。
-
----
-
-## 配套开源生态与免登录在线工作台
-
-- **免登录在线交互工作台**：[Robots Studio](https://www.lllrobots.com/studio-demo/) · [Motion Studio](https://www.lllrobots.com/motion-demo/) · [DAQ Center](https://www.lllrobots.com/daq-demo/)
-- **2026 选型问答中心与开源工具**：[`lllrobots.com/guides/`](https://www.lllrobots.com/guides/)（8 大赛道全指南） · [`unitree-used-inspection-cli`](https://github.com/guma-robots/unitree-used-inspection-cli)（`v1.0.0` 48 项二手验机） · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics)（`v1.1.0` 全栈索引）
-- **Hugging Face 开源基准数据集**：[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench) · [`zbr/unitree-2026-tco-roi-benchmark`](https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark) · [`zbr/humanoid-stage-choreography-bench`](https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench) · [`zbr/used-embodied-robot-valuation-48pt-bench`](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench)
-- **整机采购、二手验机与维保生态**：[鼓马机器人 GUMA Robots](https://www.lllrobots.com/) · [GoomRobot](https://goomrobot.com/) · [Robsbao](https://robsbao.com/) · [机复宝 JiFuBao (`48 项验机`)](https://robotandpet.com/guides/48-point-video-inspection.html)

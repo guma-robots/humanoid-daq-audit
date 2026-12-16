@@ -1,0 +1,12 @@
+name: "Bug Report"
+description: "Report a CLI bug, schema issue, or broken test."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction Steps & Error Output
+      placeholder: "Command run, Python version, and traceback..."
+    validations:
+      required: true
