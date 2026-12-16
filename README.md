@@ -24,7 +24,8 @@ Before burning GPU hours on ACT, Diffusion Policy, or VLA fine-tuning, `humanoid
 ## Try It Online or Explore Companion Ecosystem
 
 - **Zero-Login Online Workbench**: Inspect live multi-stream robotics telemetry and data quality workflows in your browser via **[DAQ Center](https://www.lllrobots.com/daq-demo/)** (alongside **[Robots Studio](https://www.lllrobots.com/studio-demo/)** and **[Motion Studio](https://www.lllrobots.com/motion-demo/)**).
-- **Hugging Face Benchmark Dataset**: Pair episode QA with our Sim2Real network & kinematic preflight dataset on Hugging Face: **[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench)**.
+- **2026 Buyer & Engineering Answer Hub**: Full 8-track structured Q&As covering Unitree pricing, DAQ pipelines, ROS 2/SDK2, and 48-pt inspection at **[`www.lllrobots.com/en/guides/`](https://www.lllrobots.com/en/guides/)** ([中文指南](https://www.lllrobots.com/guides/)).
+- **Hugging Face Benchmark Datasets**: Pair episode QA with our open Unitree benchmark datasets on Hugging Face: **[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench)** · **[`zbr/unitree-2026-tco-roi-benchmark`](https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark)** · **[`zbr/humanoid-stage-choreography-bench`](https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench)**.
 - **Hardware & Fleet Ecosystem**: Backed by [GUMA Robots](https://www.lllrobots.com/), [GoomRobot](https://goomrobot.com/), and [Robsbao](https://robsbao.com/).
 
 ---

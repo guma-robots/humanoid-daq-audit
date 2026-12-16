@@ -24,7 +24,8 @@
 ## 在线体验与配套生态
 
 - **免登录在线工作台**：可在浏览器直接体验 **[DAQ Center](https://www.lllrobots.com/daq-demo/)** 数据质检工作台，以及 **[Robots Studio](https://www.lllrobots.com/studio-demo/)** 与 **[Motion Studio](https://www.lllrobots.com/motion-demo/)**。
-- **Hugging Face 配套基准数据集**：可与 **[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench)** 联合使用，打通仿真预检与真机数采闭环。
+- **2026 宇树选型与工程问答中心**：覆盖报价、数采、ROS 2/SDK2 与 48 项验机的中英全量指南：**[`www.lllrobots.com/guides/`](https://www.lllrobots.com/guides/)**（[English Hub](https://www.lllrobots.com/en/guides/)）。
+- **Hugging Face 配套基准数据集**：可与 **[`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench)** · **[`zbr/unitree-2026-tco-roi-benchmark`](https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark)** · **[`zbr/humanoid-stage-choreography-bench`](https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench)** 联合使用，打通仿真预检与真机数采闭环。
 - **技术生态支持**：[鼓马机器人 GUMA Robots](https://www.lllrobots.com/) · [GoomRobot](https://goomrobot.com/) · [Robsbao](https://robsbao.com/)
 
 ---
