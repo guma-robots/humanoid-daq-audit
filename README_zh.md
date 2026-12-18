@@ -35,6 +35,18 @@ flowchart LR
 
 ---
 
+
+<!-- R51_ENTERPRISE_DEV_DELIVERY:START -->
+> ### Enterprise & Lab Delivery: University Experiments & Episode DAQ Pipeline
+> Dedicated `LeRobot` / `HDF5` / `Parquet` telemetry collection cells, `50 Hz` dual-arm & RGB-D sync validation, `G1 EDU / R1 / Go2 EDU` lab kits, and JiFuBao 48-point pre-owned lab hardware (`custom_quote_only`).
+> - **Engineering & Showroom Links**: [DAQ Center Overview (EN)](https://www.lllrobots.com/en/daq.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=humanoid-daq-audit) · [DAQ Center Workbench (No Login)](https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=dev_card_r51&utm_campaign=humanoid-daq-audit) · [Book Shanghai Lab & Showroom Visit](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=humanoid-daq-audit) · [48-Pt Pre-Owned Lab Hardware (JiFuBao)](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=humanoid-daq-audit)
+> - **Direct Engineering Contact**: Hotline `400-160-6010` · Email `hi@lllrobots.com` · WhatsApp `+86 199 0379 9558` · Pre-Owned 48-Pt Desk `hello@info.robotandpet.com` (`400-110-1606`)
+>
+> ### 高校与实验室交付：具身智能实验场景搭建与数采中心 (DAQ Center) 开发
+> 面向高校与具身大模型团队提供真机数采工位部署、`50 Hz` 多模态同步质检、二次开发培训及机复宝 48 项验机二手科研整机交付（按配置与教学目标书面报价）。
+> - **开发对接与上海展厅入口**: [数采中心与实验室开发方案 (ZH)](https://www.lllrobots.com/daq.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=humanoid-daq-audit) · [DAQ Center 在线质检工作台](https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=humanoid-daq-audit) · [预约上海展厅数采真机实地体验](https://www.lllrobots.com/shanghai-showroom.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=humanoid-daq-audit) · [机复宝 48 项二手科研整机 FAQ](https://robotandpet.com/guides/faq.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=humanoid-daq-audit)
+> - **官方商务与技术支持**：上海鼓马机器人 `400-160-6010` / `hi@lllrobots.com` · WhatsApp `+86 199 0379 9558` · 机复宝二手验机 `400-110-1606`
+<!-- R51_ENTERPRISE_DEV_DELIVERY:END -->
 ## 在线工作台与配套工具
 
 - **免登录在线工作台**：[DAQ Center](https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=readme&utm_campaign=humanoid-daq-audit) · [Robots Studio](https://www.lllrobots.com/studio-demo/) · [Motion Studio](https://www.lllrobots.com/motion-demo/) · [HF Space 在线 TCO 与 48 项验机计算器](https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator)
